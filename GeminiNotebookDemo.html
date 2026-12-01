@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Up a Research Thinking Partner | PATMDTA Trainee Track</title>
+<meta name="description" content="A step-by-step guide to setting up Gemini Notebook as a research thinking partner for a scholarly project, using openly licensed papers you can check.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Edit links in the CONFIG block near the bottom of this file ---------- */
+  :root {
+    --red: #C8102E;
+    --red-dark: #9E0C24;
+    --ink: #2E2E2E;
+    --muted: #5F6368;
+    --rule: #D9D9D9;
+    --paper: #F2F3F4;
+    --white: #FFFFFF;
+    --blue: #2F7FAF;
+    --cite: #FBE4E7;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: Carlito, Calibri, "Segoe UI", system-ui, sans-serif;
+    --measure: 40rem;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1.1875rem; line-height: 1.55; }
+  a { color: var(--blue); text-underline-offset: 0.15em; }
+  a:hover { color: var(--red-dark); }
+  :focus-visible { outline: 3px solid var(--red); outline-offset: 2px; border-radius: 2px; }
+  .skip { position: absolute; left: -999px; top: 0; background: var(--white); padding: .5rem 1rem; }
+  .skip:focus { left: 1rem; z-index: 10; }
+
+  /* Brand bar */
+  .brand { background: var(--red); color: var(--white); }
+  .brand-inner { max-width: 72rem; margin: 0 auto; padding: .7rem 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 1rem; }
+  .brand strong { font-weight: 700; letter-spacing: .02em; }
+
+  /* Hero */
+  .hero { background: var(--white); border-bottom: 1px solid var(--rule); }
+  .hero-inner { max-width: 72rem; margin: 0 auto; padding: 3.5rem 1.5rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  .lede { font-size: 1.25rem; color: var(--muted); max-width: 32rem; margin: 0 0 1.5rem; }
+  .meta { font-size: 1rem; color: var(--muted); margin: 0; }
+
+  /* Signature: a cited answer you can open */
+  .demo { border-left: 4px solid var(--red); padding: .25rem 0 .25rem 1.25rem; }
+  .demo-q { font-size: 1rem; color: var(--muted); margin: 0 0 .6rem; }
+  .demo-a { font-family: var(--serif); font-size: 1.45rem; line-height: 1.35; margin: 0; }
+  .cite-btn { font-family: var(--sans); font-size: .85rem; font-weight: 700; vertical-align: super; line-height: 1; color: var(--white); background: var(--red); border: 0; border-radius: 999px; min-width: 1.5rem; height: 1.5rem; padding: 0 .35rem; cursor: pointer; margin-left: .15rem; }
+  .cite-btn:hover { background: var(--red-dark); }
+  .passage { margin-top: 1.25rem; background: var(--paper); padding: 1rem 1.1rem; font-size: 1.05rem; display: none; }
+  .passage.open { display: block; animation: reveal .35s ease-out; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  .passage .src { font-size: .9rem; color: var(--muted); margin: 0 0 .4rem; }
+  .passage mark { background: var(--cite); color: inherit; padding: 0 .1em; }
+  .demo-hint { font-size: .95rem; color: var(--muted); margin: .9rem 0 0; }
+
+  /* Layout */
+  .layout { max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 3.5rem; }
+  .rail { position: sticky; top: 1.5rem; align-self: start; font-size: 1rem; }
+  .rail h2 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin: 0 0 .75rem; }
+  .rail ol { list-style: none; margin: 0; padding: 0; }
+  .rail li a { display: flex; gap: .6rem; align-items: baseline; padding: .3rem 0; color: var(--ink); text-decoration: none; }
+  .rail li a:hover { color: var(--red); }
+  .rail .n { font-family: var(--serif); font-weight: 700; color: var(--red); width: 1rem; text-align: right; flex: none; }
+  .rail .n.blank { color: transparent; }
+  .rail li.done a { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--rule); }
+  .progress { height: 6px; background: var(--rule); margin: 1rem 0 .4rem; border-radius: 3px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 0; background: var(--red); transition: width .3s ease; }
+  .progress-label { font-size: .95rem; color: var(--muted); margin: 0 0 .5rem; }
+  .linkbtn { background: none; border: 0; padding: 0; color: var(--blue); font: inherit; font-size: .95rem; text-decoration: underline; cursor: pointer; }
+
+  main { max-width: var(--measure); }
+  section { padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--rule); scroll-margin-top: 1.5rem; }
+  section:last-child { border-bottom: 0; }
+  h2 { font-family: var(--serif); font-weight: 700; font-size: 1.85rem; line-height: 1.2; margin: 0 0 1rem; }
+  .step-head { display: flex; gap: 1rem; align-items: baseline; }
+  .step-num { font-family: var(--serif); font-weight: 700; font-size: 3rem; line-height: 1; color: var(--red); min-width: 2rem; }
+  p { margin: 0 0 1rem; }
+  ul, ol.body { margin: 0 0 1rem; padding-left: 1.3rem; }
+  li { margin-bottom: .4rem; }
+  .note { color: var(--muted); }
+  .todo { color: var(--red-dark); background: var(--cite); padding: 0 .25em; font-style: italic; }
+
+  .done-toggle { display: inline-flex; align-items: center; gap: .55rem; margin-top: .5rem; font-weight: 700; cursor: pointer; user-select: none; }
+  .done-toggle input { width: 1.25rem; height: 1.25rem; accent-color: var(--red); }
+
+  /* Prompts */
+  .prompt { position: relative; background: var(--white); border: 1px solid var(--rule); padding: 1rem 1.1rem 1rem 1.1rem; margin: 0 0 1rem; }
+  .prompt p { margin: 0; font-family: var(--serif); font-size: 1.1rem; line-height: 1.45; padding-right: 4.5rem; }
+  .copy { position: absolute; top: .75rem; right: .75rem; font: inherit; font-size: .9rem; font-weight: 700; background: var(--white); color: var(--red); border: 1.5px solid var(--red); padding: .2rem .65rem; cursor: pointer; border-radius: 3px; }
+  .copy:hover { background: var(--red); color: var(--white); }
+  .copy.ok { background: var(--ink); border-color: var(--ink); color: var(--white); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 1.05rem; margin: 0 0 1rem; background: var(--white); }
+  th, td { text-align: left; vertical-align: top; padding: .65rem .75rem; border-bottom: 1px solid var(--rule); }
+  th { font-weight: 700; border-bottom: 2px solid var(--ink); }
+  td:first-child { font-weight: 700; width: 32%; }
+  .q { font-family: var(--serif); }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist label { display: flex; gap: .6rem; align-items: flex-start; cursor: pointer; }
+  .checklist input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; accent-color: var(--red); flex: none; }
+
+  .rules li strong { color: var(--red-dark); }
+
+  details { background: var(--white); border: 1px solid var(--rule); margin-bottom: .6rem; }
+  summary { cursor: pointer; padding: .75rem 1rem; font-weight: 700; }
+  details[open] summary { border-bottom: 1px solid var(--rule); }
+  details > p { padding: .75rem 1rem 0; }
+
+  footer { background: var(--ink); color: #E8E8E8; font-size: 1rem; }
+  .foot-inner { max-width: 72rem; margin: 0 auto; padding: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  footer a { color: #FFFFFF; }
+
+  @media (max-width: 860px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding-top: 2.5rem; }
+    .layout { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 0; }
+    .rail { position: sticky; top: 0; z-index: 5; background: var(--paper); padding: .75rem 0 .25rem; border-bottom: 1px solid var(--rule); }
+    .rail h2, .rail ol { display: none; }
+    .rail .progress { margin-top: 0; }
+    .rail .linkbtn { display: none; }
+    .rail .progress-label { margin: 0; font-size: .9rem; }
+    body { font-size: 1.125rem; }
+  }
+  @media print {
+    .brand, .rail, .copy, .demo-hint, .linkbtn, .skip { display: none !important; }
+    body { background: #fff; font-size: 11pt; }
+    .layout { display: block; padding: 0; }
+    .passage { display: block !important; }
+    section { break-inside: avoid-page; }
+    details { border: 0; } details > * { display: block; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the guide</a>
+
+<div class="brand">
+  <div class="brand-inner">
+    <span><strong>North Central College</strong>, Doctor of Physical Therapy</span>
+    <span>PATMDTA 2026–27 Trainee Track</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Set up a research thinking partner</h1>
+      <p class="lede">Rebuild the notebook from the session: a Gemini Notebook that argues with your scholarly project using sources you can check, then gets handed on when you graduate.</p>
+      <p class="meta">About 30 minutes, in short pieces. Gemini Notebook was called NotebookLM until July 2026.</p>
+    </div>
+    <div class="demo" aria-labelledby="demo-a">
+      <p class="demo-q">You ask the notebook: "Has anyone already built a head CT module for residents?"</p>
+      <p class="demo-a" id="demo-a">Yes. One study gave first-year radiology residents and neurology residents a computer-based module, with tests before and after.<button class="cite-btn" type="button" aria-expanded="false" aria-controls="passage-1" id="cite-1" aria-label="Show source passage for citation 1">1</button></p>
+      <div class="passage" id="passage-1" role="region" aria-labelledby="cite-1">
+        <p class="src">Source: Gaetke-Udager K, et al. MedEdPORTAL. 2018;14:10721.</p>
+        <p style="margin:0">"<mark>First-year radiology residents completed the module prior to their neuroradiology rotation</mark>," and neurology residents completed it during orientation.</p>
+      </div>
+      <p class="demo-hint">Select the number to see the passage behind the answer. Checking that passage is the habit this guide is built around.</p>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="rail" aria-label="Guide steps">
+    <h2>In this guide</h2>
+    <ol id="toc">
+      <li><a href="#before"><span class="n blank" aria-hidden="true">0</span>Before you start</a></li>
+      <li data-step="1"><a href="#step-1"><span class="n">1</span>Check your access</a></li>
+      <li data-step="2"><a href="#step-2"><span class="n">2</span>Add the sources</a></li>
+      <li data-step="3"><a href="#step-3"><span class="n">3</span>Make it a mentor</a></li>
+      <li data-step="4"><a href="#step-4"><span class="n">4</span>Pitch it, get pushback</a></li>
+      <li data-step="5"><a href="#step-5"><span class="n">5</span>Brief your abstract</a></li>
+      <li data-step="6"><a href="#step-6"><span class="n">6</span>Check the citations</a></li>
+      <li data-step="7"><a href="#step-7"><span class="n">7</span>Hand it on</a></li>
+      <li><a href="#limits"><span class="n blank" aria-hidden="true">0</span>What it can't tell you</a></li>
+      <li><a href="#rules"><span class="n blank" aria-hidden="true">0</span>Ground rules</a></li>
+      <li><a href="#help"><span class="n blank" aria-hidden="true">0</span>If something goes wrong</a></li>
+      <li><a href="#resources"><span class="n blank" aria-hidden="true">0</span>Resources</a></li>
+    </ol>
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <p class="progress-label" id="progress-label" aria-live="polite">0 of 7 steps done</p>
+    <button class="linkbtn" type="button" id="reset">Clear my progress</button>
+  </nav>
+
+  <main id="main">
+    <section id="before">
+      <h2>Before you start</h2>
+      <p>The session followed one example project: a PGY-3 who wants to teach interns on night float to read a noncontrast head CT. This guide rebuilds that notebook. To use it for your own project, swap in papers on your topic at Step 2.</p>
+      <p>You need three things:</p>
+      <ul>
+        <li><strong>A Google account your institution allows you to use for this.</strong> Step 1 explains how to check.</li>
+        <li><strong>The source papers.</strong> All five are free to download; links are in Step 2.</li>
+        <li><strong>Your project idea in a paragraph</strong>, even a rough one. Rough is better: it gives the notebook something to push on.</li>
+      </ul>
+    </section>
+
+    <section id="step-1" data-step="1">
+      <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h2>Check your access</h2></div>
+      <p>Open <a href="https://notebooklm.google.com" target="_blank" rel="noopener">notebooklm.google.com</a> and sign in with your <strong>institutional</strong> Google account.</p>
+      <ul>
+        <li><strong>It opens:</strong> go to Step 2.</li>
+        <li><strong>It's blocked or asks you to request access:</strong> your institution may not have turned it on. Ask your IT help desk. Meanwhile, explore the <a data-link="demoNotebook" href="#">shared demo notebook</a>.</li>
+      </ul>
+      <p>Don't switch to a personal Gmail account to get around a block. Personal accounts don't carry the same data protections, and some institutions don't allow work documents in them.</p>
+      <label class="done-toggle"><input type="checkbox" data-done="1"> I've done this step</label>
+    </section>
+
+    <section id="step-2" data-step="2">
+      <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h2>Create the notebook and add the sources</h2></div>
+      <ol class="body">
+        <li>Select <strong>Create</strong> (or <strong>New notebook</strong>) and give it your project's name, for example "Head CT teaching for interns: PGY-3 project."</li>
+        <li>Download these five openly licensed papers as PDFs and upload them as sources.
+          <p style="margin:.6rem 0 .3rem"><strong>The topic:</strong> three studies of teaching residents to read head CT, each more rigorous than the last.</p>
+          <ul>
+            <li>Gaetke-Udager K, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6342421/" target="_blank" rel="noopener">An introductory, computer-based learning module for interpreting noncontrast head computed tomography</a>. <em>MedEdPORTAL.</em> 2018;14:10721.</li>
+            <li>Aliaga L, Clarke SO. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8782134/" target="_blank" rel="noopener">Rethinking radiology: an active learning curriculum for head computed tomography interpretation</a>. <em>West J Emerg Med.</em> 2022;23(1):47-51.</li>
+            <li>Aliaga L, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11385054/" target="_blank" rel="noopener">Error management training and adaptive expertise in learning computed tomography interpretation</a>. <em>JAMA Netw Open.</em> 2024;7(9):e2431600.</li>
+          </ul>
+          <p style="margin:.6rem 0 .3rem"><strong>The methods:</strong> for measuring it and writing it up.</p>
+          <ul>
+            <li>Artino AR Jr, et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4059192/" target="_blank" rel="noopener">Developing questionnaires for educational research: AMEE Guide No. 87</a>. <em>Med Teach.</em> 2014;36(6):463-74.</li>
+            <li>Lingard L. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4602011/" target="_blank" rel="noopener">Joining a conversation: the problem/gap/hook heuristic</a>. <em>Perspect Med Educ.</em> 2015;4(5):252-3.</li>
+          </ul>
+        </li>
+        <li>Add your project idea as a text source (look for <strong>Paste text</strong> or <strong>Copied text</strong>). Keep the first line, so the notebook knows these are your ideas, not findings:</li>
+      </ol>
+      <div class="prompt"><p>DRAFT PROJECT NOTE: my ideas, not evidence. I'm a PGY-3. Interns on night float read noncontrast head CTs before the radiology read comes back. I want to build a short module that teaches a search pattern and find out whether it helps. Unknowns: what to measure, what to compare it to, and whether it's been done.</p><button class="copy" type="button">Copy</button></div>
+      <p><strong>Using your own project?</strong> Replace the three head CT papers with 3–5 openly licensed papers on your topic, keep the two methods papers, and write your own project note.</p>
+      <label class="done-toggle"><input type="checkbox" data-done="2"> I've done this step</label>
+    </section>
+
+    <section id="step-3" data-step="3">
+      <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h2>Make it a mentor, not a cheerleader</h2></div>
+      <p>In the chat panel, select <strong>Configure Chat</strong>, choose <strong>Custom</strong>, and paste this:</p>
+      <div class="prompt"><p>You're a skeptical research mentor for a PGY-3's medical education project. Use only the sources. Ask me one question at a time. Challenge my assumptions and name threats to validity. Cite every claim. Treat my project note as my ideas, not evidence. If the sources don't cover something, say so.</p><button class="copy" type="button">Copy</button></div>
+      <p>AI tools tend to agree with you. This setting tells it to push back instead.</p>
+      <p class="note">Prefer a ready-made option? <strong>Learning Guide</strong>, in the same menu, is a tutor mode that asks probing questions instead of handing you answers.</p>
+      <label class="done-toggle"><input type="checkbox" data-done="3"> I've done this step</label>
+    </section>
+
+    <section id="step-4" data-step="4">
+      <div class="step-head"><span class="step-num" aria-hidden="true">4</span><h2>Pitch it and let it push back</h2></div>
+      <p>This is your first output. Give it your pitch in one sentence, the way you'd say it in the hallway:</p>
+      <div class="prompt"><p>I'll make a head CT module for the interns and see if it helps.</p><button class="copy" type="button">Copy</button></div>
+      <p>Answer its questions. When a critique is useful, select <strong>Add a note</strong> (or the save option next to the answer) so it stays in the notebook. Then pick your next move:</p>
+      <table>
+        <thead><tr><th scope="col">Move</th><th scope="col">Ask the notebook</th></tr></thead>
+        <tbody>
+          <tr><td>Sharpen the question</td><td class="q">"Ask me questions until my research question is specific enough to test."</td></tr>
+          <tr><td>Find the gap</td><td class="q">"Given these studies, what hasn't been tested for interns outside emergency medicine?"</td></tr>
+          <tr><td>Argue the other side</td><td class="q">"What would a skeptical reviewer say about this design?"</td></tr>
+          <tr><td>Check the measure</td><td class="q">"How should I write and pretest survey items on interns' confidence?"</td></tr>
+          <tr><td>Frame the write-up</td><td class="q">"Draft a problem, gap, and hook for this project."</td></tr>
+          <tr><td>Test the grounding</td><td class="q">"What do these sources say about teaching MRI? If nothing, say so."</td></tr>
+        </tbody>
+      </table>
+      <p>The last move is a test. A good answer is "The sources don't cover that." If it invents an answer, re-check Step 3.</p>
+      <label class="done-toggle"><input type="checkbox" data-done="4"> I've done this step</label>
+    </section>
+
+    <section id="step-5" data-step="5">
+      <div class="step-head"><span class="step-num" aria-hidden="true">5</span><h2>Brief your abstract</h2></div>
+      <p>This is your second output: a briefing doc that gets you to a symposium abstract.</p>
+      <ol class="body">
+        <li>Open the <strong>Studio</strong> panel and choose <strong>Reports</strong>.</li>
+        <li>Select <strong>Briefing doc</strong> and add this description:</li>
+      </ol>
+      <div class="prompt"><p>A briefing for a PGY-3 planning a symposium abstract: what has been studied about teaching head CT to residents, what gap this project could fill, how to measure it, and how to frame the problem, gap, and hook.</p><button class="copy" type="button">Copy</button></div>
+      <p>It takes a few minutes and is saved in the notebook.</p>
+      <label class="done-toggle"><input type="checkbox" data-done="5"> I've done this step</label>
+    </section>
+
+    <section id="step-6" data-step="6">
+      <div class="step-head"><span class="step-num" aria-hidden="true">6</span><h2>Check the citations</h2></div>
+      <p>Grounded answers are more reliable than a general chatbot's, but they can still be wrong. Before anything goes into an abstract:</p>
+      <ul class="checklist">
+        <li><label><input type="checkbox" data-check="a"> Pick three claims in your briefing doc or critique and open their citations.</label></li>
+        <li><label><input type="checkbox" data-check="b"> Confirm each passage says what the claim says. Watch for a result from one group (say, emergency medicine residents) stretched to everyone.</label></li>
+        <li><label><input type="checkbox" data-check="c"> Make sure nothing cites your project note as if it were evidence.</label></li>
+        <li><label><input type="checkbox" data-check="d"> Fix or delete anything you can't trace to a paper.</label></li>
+      </ul>
+      <label class="done-toggle"><input type="checkbox" data-done="6"> I've done this step</label>
+    </section>
+
+    <section id="step-7" data-step="7">
+      <div class="step-head"><span class="step-num" aria-hidden="true">7</span><h2>Hand it on</h2></div>
+      <ol class="body">
+        <li>Select <strong>Share</strong> in the top-right corner of the notebook.</li>
+        <li>Add your project mentor as an <strong>Editor</strong>, so they can see your reasoning, not just your final abstract.</li>
+        <li>Add your cohort as <strong>Viewers</strong>: they can read the sources and ask questions.</li>
+        <li>Turn on the setting that lets others <strong>make a copy</strong>, so next year's scholar can start from yours. Copies don't include your chat history or notes.</li>
+      </ol>
+      <p class="note">Your organization's settings decide whether you can share outside it or by public link. If someone can't open your link, check with IT.</p>
+      <label class="done-toggle"><input type="checkbox" data-done="7"> I've done this step</label>
+    </section>
+
+    <section id="limits">
+      <h2>What it can't tell you</h2>
+      <p><strong>It doesn't know what's missing from your notebook.</strong> "Nobody has done this" may only mean "it isn't in my five papers." Search PubMed before you call something a gap.</p>
+      <ul>
+        <li><strong>It can agree too easily.</strong> That's why Step 3 tells it to push back.</li>
+        <li><strong>It can cite your guesses back to you.</strong> Your project note is a source too, which is why it's labeled as a draft.</li>
+        <li><strong>Web search finds leads, not evidence.</strong> The notebook can search the web with Fast Research or Deep Research and import what it finds. Check those sources yourself; a Deep Research report is itself AI-written.</li>
+      </ul>
+    </section>
+
+    <section id="rules">
+      <h2>Ground rules</h2>
+      <ul class="rules">
+        <li><strong>No patient information, ever.</strong> Check your institution's AI policy before adding anything clinical.</li>
+        <li><strong>No study data with identifiers.</strong> Learner scores and survey responses stay out, especially anything under IRB review.</li>
+        <li><strong>Ask before adding someone else's work.</strong> Get a past scholar's permission before uploading an unpublished poster or project plan.</li>
+        <li><strong>Respect copyright.</strong> The five papers in Step 2 carry Creative Commons licenses that allow sharing for non-commercial education. Check the license on anything else.</li>
+        <li><strong>Use your institutional account</strong>, not a personal one.</li>
+      </ul>
+    </section>
+
+    <section id="help">
+      <h2>If something goes wrong</h2>
+      <details><summary>Gemini Notebook is blocked at my institution</summary><p>Explore the <a data-link="demoNotebook" href="#">shared demo notebook</a> as a viewer, and ask IT whether access can be turned on.</p></details>
+      <details><summary>It agrees with everything I say</summary><p>Check that the mentor instructions from Step 3 are saved under Configure Chat, then ask: "What's the weakest part of my plan?"</p></details>
+      <details><summary>It quotes my project note as if it were a finding</summary><p>Make sure the note's first line says it's a draft of your ideas, then ask it to answer from the published papers only.</p></details>
+      <details><summary>A source won't upload</summary><p>Download the PDF from PubMed Central rather than the publisher's page, and make sure it isn't a scanned image.</p></details>
+      <details><summary>I hit a usage limit</summary><p>Wait and try again later. Generate reports, audio, or video only when you need them.</p></details>
+      <details><summary>The menus don't match this guide</summary><p>Google updates the layout often. Look for the same words (Configure Chat, Studio, Reports, Share) in nearby menus.</p></details>
+    </section>
+
+    <section id="resources">
+      <h2>Resources</h2>
+      <ul>
+        <li><a data-link="demoNotebook" href="#">Shared demo notebook from the session</a> (view access)</li>
+        <li><a href="https://support.google.com/gemininotebook/answer/16179559" target="_blank" rel="noopener">Use chat in Gemini Notebook</a>: Google's help page on Configure Chat</li>
+        <li><a href="https://support.google.com/gemininotebook/answer/16215270" target="_blank" rel="noopener">Add or discover new sources</a>: Fast Research and Deep Research</li>
+        <li><a href="https://support.google.com/gemininotebook/answer/16206563" target="_blank" rel="noopener">Create a notebook in Gemini Notebook</a>: sources, sharing, and copies</li>
+        <li>Johno H, et al. <a href="https://doi.org/10.1007/s12194-026-01026-0" target="_blank" rel="noopener">Retrieval-augmented generation for pancreatic cancer staging</a>. <em>Radiol Phys Technol.</em> 2026. Grounded answers were 70% accurate, compared with 38% without grounding.</li>
+        <li>Source licenses: Gaetke-Udager, CC BY-NC-SA 4.0; Aliaga 2022 and 2024, CC BY 4.0; Artino, CC BY-NC-ND 3.0; Lingard, CC BY 4.0.</li>
+        <li><a href="https://patmdta.nuvancehealth.org/" target="_blank" rel="noopener">Patricia A. Tietjen, MD Teaching Academy</a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="foot-inner">
+    <span>Prepared by MA Hoggarth PT DPT PhD for the PATMDTA Trainee Track</span>
+    <span>Gemini Notebook features change often; check Google's help pages for the latest.</span>
+  </div>
+</footer>
+
+<script>
+  // ---------- CONFIG: paste your links here ----------
+  const CONFIG = {
+    demoNotebook: "",   // e.g. "https://notebooklm.google.com/notebook/..."
+  };
+  // ----------------------------------------------------
+
+  // Fill links, or mark them as coming soon
+  document.querySelectorAll("[data-link]").forEach((a) => {
+    const url = CONFIG[a.dataset.link];
+    if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else { a.removeAttribute("href"); a.classList.add("todo"); a.title = "Link coming soon"; }
+  });
+
+  // Citation reveal
+  const cite = document.getElementById("cite-1");
+  const passage = document.getElementById("passage-1");
+  cite.addEventListener("click", () => {
+    const open = passage.classList.toggle("open");
+    cite.setAttribute("aria-expanded", String(open));
+  });
+
+  // Copy buttons
+  document.querySelectorAll(".copy").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = btn.parentElement.querySelector("p").innerText.trim();
+      try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; btn.classList.add("ok"); }
+      catch (e) { btn.textContent = "Select and copy"; }
+      setTimeout(() => { btn.textContent = "Copy"; btn.classList.remove("ok"); }, 2000);
+    });
+  });
+
+  // Progress (saved in this browser only)
+  const KEY = "thinking-partner-guide-v1";
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { state = {}; }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const boxes = document.querySelectorAll("input[data-done], input[data-check]");
+  const keyOf = (b) => b.dataset.done ? "s" + b.dataset.done : "c" + b.dataset.check;
+  function render() {
+    let done = 0;
+    for (let i = 1; i <= 7; i++) {
+      const on = !!state["s" + i];
+      if (on) done++;
+      const li = document.querySelector('#toc li[data-step="' + i + '"]');
+      if (li) li.classList.toggle("done", on);
+    }
+    document.getElementById("bar").style.width = (done / 7 * 100) + "%";
+    document.getElementById("progress-label").textContent = done + " of 7 steps done";
+  }
+  boxes.forEach((b) => {
+    b.checked = !!state[keyOf(b)];
+    b.addEventListener("change", () => { state[keyOf(b)] = b.checked; save(); render(); });
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    state = {}; save(); boxes.forEach((b) => (b.checked = false)); render();
+  });
+  render();
+</script>
+</body>
+</html>
